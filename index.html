@@ -6,11 +6,11 @@
   <title>ROBCO TERMLINK</title>
   <style>
     :root {
-      --green:       #3cff3c;
-      --green-dim:   #1f7a1f;
-      --green-mid:   #2eb82e;
-      --green-bright:#90ff90;
-      --bg:          #000000;
+      --green:        #3cff3c;
+      --green-dim:    #1f7a1f;
+      --green-mid:    #2eb82e;
+      --green-bright: #90ff90;
+      --bg:           #000000;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,11 +27,10 @@
       transition: background 0.5s;
     }
 
-    /* ── CRT body bg ───────────────────────────────────────────── */
+    /* ── CRT body bg ──────────────────────────────────────────────── */
     body.crt { background: #0d0d0d; }
 
-
-    /* ── Wrapper ───────────────────────────────────────────────── */
+    /* ── Wrapper ──────────────────────────────────────────────────── */
     .monitor-wrap {
       position: relative;
       display: flex;
@@ -39,8 +38,7 @@
       align-items: center;
     }
 
-
-    /* ── Toggle button ─────────────────────────────────────────── */
+    /* ── Toggle button ────────────────────────────────────────────── */
     .crt-toggle {
       align-self: flex-end;
       margin-bottom: 0.5rem;
@@ -57,8 +55,7 @@
     .crt-toggle:hover          { color: var(--green-mid); border-color: var(--green-dim); }
     body.crt .crt-toggle       { color: var(--green-mid); border-color: var(--green-dim); }
 
-
-    /* ── Bezel (only visible in CRT mode) ──────────────────────── */
+    /* ── Bezel ────────────────────────────────────────────────────── */
     .bezel {
       position: relative;
       transition: all 0.5s ease;
@@ -77,7 +74,6 @@
         0  0   0 2px #0a0a0a;
     }
 
-    /* brand text on bezel */
     body.crt .bezel::after {
       content: 'ROBCO INDUSTRIES';
       position: absolute;
@@ -91,8 +87,7 @@
       user-select: none;
     }
 
-
-    /* ── Screen ────────────────────────────────────────────────── */
+    /* ── Screen ───────────────────────────────────────────────────── */
     .screen {
       background: var(--bg);
       color: var(--green);
@@ -146,12 +141,11 @@
 
     @keyframes flicker {
       0%,89%,91%,93%,100% { opacity: 1; }
-      90%                 { opacity: 0.88; }
-      92%                 { opacity: 0.96; }
+      90%                  { opacity: 0.88; }
+      92%                  { opacity: 0.96; }
     }
 
-
-    /* ── Stand ─────────────────────────────────────────────────── */
+    /* ── Stand ────────────────────────────────────────────────────── */
     .stand-neck,
     .stand-base { display: none; }
 
@@ -172,8 +166,7 @@
       box-shadow: 0 6px 16px rgba(0,0,0,0.6);
     }
 
-
-    /* ── Power LED ─────────────────────────────────────────────── */
+    /* ── Power LED ────────────────────────────────────────────────── */
     .power-led { display: none; }
 
     body.crt .power-led {
@@ -194,8 +187,29 @@
       50%     { opacity: 0.45; }
     }
 
+    /* ── Difficulty screen ────────────────────────────────────────── */
+    #difficultyScreen {
+      font-size: 12.5px;
+      line-height: 1.9;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
 
-    /* ── Game header ───────────────────────────────────────────── */
+    .diff-option {
+      cursor: pointer;
+      display: inline-block;
+      color: var(--green);
+      transition: background 0.08s, color 0.08s;
+      padding: 0 2px;
+    }
+    .diff-option:hover {
+      background: var(--green);
+      color: #000;
+    }
+
+    /* ── Game header ──────────────────────────────────────────────── */
     .header {
       font-size: 11.5px;
       color: var(--green);
@@ -230,8 +244,7 @@
     }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
-
-    /* ── Memory display ────────────────────────────────────────── */
+    /* ── Memory display ───────────────────────────────────────────── */
     .memory {
       white-space: pre;
       font-size: 12px;
@@ -239,6 +252,14 @@
       margin: 0.8rem 0 1rem;
       position: relative;
       z-index: 1;
+    }
+
+    .memory-line {
+      opacity: 0;
+      display: block;
+    }
+    .memory-line.visible {
+      opacity: 1;
     }
 
     .addr { color: var(--green-dim); }
@@ -261,8 +282,23 @@
       pointer-events: none;
     }
 
+    /* ── Dud brackets ─────────────────────────────────────────────── */
+    .dud {
+      cursor: pointer;
+      color: var(--green-dim);
+      transition: color 0.08s, background 0.08s;
+    }
+    .dud:hover {
+      color: var(--green-mid);
+      background: rgba(60,255,60,0.1);
+    }
+    .dud.spent {
+      color: #0d3d0d;
+      cursor: default;
+      pointer-events: none;
+    }
 
-    /* ── Log ───────────────────────────────────────────────────── */
+    /* ── Log ──────────────────────────────────────────────────────── */
     .log {
       border-top: 1px solid #0f3d0f;
       padding-top: 0.75rem;
@@ -279,6 +315,7 @@
     .play-again {
       display: inline-block;
       margin-top: 0.8rem;
+      margin-right: 0.5rem;
       background: none;
       border: 1px solid var(--green-dim);
       color: var(--green-mid);
@@ -293,6 +330,39 @@
       background: var(--green-dim);
       color: #000;
     }
+
+    /* ── Mobile (touch devices only) ─────────────────────────────── */
+    @media (max-width: 640px) and (hover: none) and (pointer: coarse) {
+      body {
+        padding: 0.5rem 0;
+        justify-content: flex-start;
+      }
+      .monitor-wrap {
+        width: 100vw;
+        align-items: stretch;
+      }
+      .crt-toggle {
+        align-self: flex-end;
+        margin-right: 0.5rem;
+      }
+      .bezel {
+        padding: 0 !important;
+        border-radius: 0 !important;
+        background: none !important;
+        box-shadow: none !important;
+      }
+      body.crt .bezel::after { display: none; }
+      .screen {
+        width: 100vw !important;
+        font-size: 11px !important;
+        padding: 1rem 0.75rem;
+        border-radius: 0 !important;
+      }
+      .memory {
+        font-size: 11px !important;
+      }
+      .stand-neck, .stand-base { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -302,37 +372,68 @@
 
   <div class="bezel">
     <div class="power-led"></div>
-
-    <div class="screen">
-
-      <div class="header">
-        <div class="title">ROBCO INDUSTRIES (TM) TERMLINK PROTOCOL</div>
-        <div>COPYRIGHT 2075-2077 ROBCO INDUSTRIES</div>
-        <div>&nbsp;</div>
-        <div>ENTER PASSWORD NOW<span class="cursor"></span></div>
-        <div class="tries-row">
-          <span id="triesLabel">4 ATTEMPT(S) LEFT:</span>
-          <span class="pip" id="p0">■</span>
-          <span class="pip" id="p1">■</span>
-          <span class="pip" id="p2">■</span>
-          <span class="pip" id="p3">■</span>
-        </div>
-      </div>
-
-      <div class="memory" id="memory"></div>
-
-      <div class="log" id="log"></div>
-
-    </div><!-- .screen -->
-  </div><!-- .bezel -->
+    <div class="screen" id="screen">
+      <!-- Content injected by JS -->
+    </div>
+  </div>
 
   <div class="stand-neck"></div>
   <div class="stand-base"></div>
-</div><!-- .monitor-wrap -->
+</div>
 
 <script>
-// ── Word list ───────────────────────────────────────────────────────────────
-const WORDS = `ABANDON ABILITY ABSENCE ACCOUNT ACHIEVE ACQUIRE ACTRESS ADDRESS ADVANCE ADVISER
+'use strict';
+
+// ═══════════════════════════════════════════════════════════════════
+// WORD LISTS
+// ═══════════════════════════════════════════════════════════════════
+
+const WORDS5 = `ABOUT ABUSE ACTOR ADMIT ADULT AFTER AGAIN AGENT AGREE AHEAD ALARM ALERT ALIVE ALLOW ALONE
+ALONG ALTER ANGEL ANGER ANGLE APART APPLY ARENA ARGUE ARISE ASIDE ASSET AVOID AWARD AWARE
+BASIC BEACH BLACK BLADE BLAST BLEND BLIND BLOCK BLOOD BOARD BOOST BOUND BRAIN BRAND BRAVE
+BREAD BREAK BRIEF BRING BROAD BUILD BUILT BURST BUYER CABIN CAUSE CHAIN CHAIR CHAOS CHARM
+CHASE CHEAP CHEST CHIEF CHILD CHINA CIVIL CLAIM CLASS CLEAN CLEAR CLIMB CLOCK CLOSE CLOUD
+COACH COAST COUNT COURT COVER CRASH CREAM CRIME CROSS CROWD CRUSH CURVE CYCLE DAILY DANCE
+DEATH DELAY DEPTH DIRTY DOUBT DRAFT DRAMA DREAM DRINK DRIVE EARLY EARTH EIGHT EMPTY ENEMY
+ENJOY ENTER EQUAL ERROR ESSAY EVENT EVERY EXACT EXTRA FAITH FALSE FEAST FIELD FIFTY FIGHT
+FINAL FIRST FIXED FLAME FLASH FLOOD FLOOR FLUID FOCUS FORCE FOUND FRAME FRESH FRONT FRUIT
+FULLY FUNNY GLASS GLOBE GRACE GRADE GRAIN GRAND GRANT GRASS GREAT GREEN GROUP GROWN GUARD
+GUESS GUEST GUIDE HEART HEAVY HORSE HOTEL HOUSE HUMAN HUMOR IDEAL IMAGE JUDGE JUICE LABEL
+LARGE LATER LAUGH LAYER LEARN LEAST LEAVE LEGAL LEVEL LIGHT LIMIT LOCAL LOOSE LOVER LOWER
+LUCKY MAGIC MAJOR MAKER MANOR MARRY MATCH MEDIA MIGHT MODEL MONEY MOUNT MOUTH MUSIC NAVAL
+NIGHT NOBLE NOISE NOTED NOVEL NURSE OCCUR OCEAN OFFER OFTEN ORDER OWNER PAINT PAPER PARTY
+PEACE PHONE PILOT PITCH PLACE PLAIN PLANE PLANT PLATE POINT POWER PRESS PRICE PRIDE PRIME
+PRINT PRIOR PRIZE PROOF PROUD PROVE QUEEN QUERY QUEST QUICK QUIET RAISE RALLY RANGE RAPID
+REACH REALM REPLY RIDER RIGHT RIVAL RIVER ROUGH ROUND ROYAL RULER SCALE SCENE SCORE SCOUT
+SENSE SERVE SHADE SHAKE SHAME SHAPE SHARE SHARP SHELF SHELL SHIFT SHINE SHIRT SHOCK SHOOT
+SHORE SHORT SHOUT SIGHT SIXTH SKILL SKULL SLAVE SLEEP SLIDE SLOPE SMALL SMART SMILE SMOKE
+SOLAR SOLID SOLVE SOUTH SPACE SPARE SPARK SPEAK SPEED SPEND SPORT SPRAY SQUAD STAFF STAGE
+STAND STARK START STATE STEAM STEEL STICK STILL STOCK STONE STORE STORM STORY STYLE SUGAR
+SWEET SWIFT SWORD TASTE TEACH TEARS TENSE THICK THINK THIRD THOSE THREE THROW TIGER TIGHT
+TIRED TITLE TODAY TOKEN TOTAL TOUCH TOUGH TOWER TOXIC TRACK TRADE TRAIL TRAIN TREAT TREND
+TRIAL TRIBE TRUCK TRUST TRUTH TWICE TWIST ULTRA UNDER UNITE UNTIL UPPER UPSET URBAN VALID
+VALUE VIDEO VIGOR VIRAL VOICE VISIT VITAL VOTER WASTE WATCH WATER WHERE WHICH WHILE WHITE
+WHOLE WITCH WORLD WORRY WORSE WORTH WOULD WOUND WRITE WRONG YIELD YOUNG YOUTH`.split(/\s+/).filter(Boolean);
+
+const WORDS6 = `ACCEPT ACROSS ACTION ACTIVE ACTUAL ADVICE AFFECT AFFORD AGENDA ALMOST ALWAYS ANIMAL ANNUAL
+ANSWER ANYONE APPEAL AROUND ARRIVE ARTIST ASSUME ATTACK AUTUMN BEFORE BEHIND BITTER BORDER
+BOTHER BOTTOM BRIDGE BRIGHT BROKEN BUDGET BURDEN CAMERA CANCEL CANCER CAREER CASTLE CAUGHT
+CENTER CHANGE CHARGE CHOICE CHURCH CIRCLE CLIENT COLUMN COMBAT COMMON CORNER COURSE CREATE
+CREDIT CRISIS DAMAGE DANCER DANGER DEALER DEBATE DELETE DEPEND DETAIL DINNER DIRECT DRIVER
+EASILY EFFECT EFFORT ENABLE ENGAGE ENOUGH ENSURE ESCAPE ESTATE EXCITE EXCUSE EXPERT EXTEND
+FACTOR FAMILY FAMOUS FATHER FIGURE FILTER FINGER FORMAL FOREST FOSTER FROZEN FUTURE GARDEN
+GATHER GLOBAL HAPPEN HEAVEN HIDDEN IMPACT IMPORT INDOOR INJURY INSIDE INTENT INVEST ISLAND
+JUNIOR KEEPER LAUNCH LEADER LEGACY LESSON LENGTH LETTER LISTEN LOSING MANNER MARKET MASTER
+MATTER MEDIUM MEMBER MEMORY MIRROR MODERN MOMENT MOTHER MOTION MURDER MUSCLE NARROW NATION
+NATURE NEARBY NORMAL NOTICE OBJECT OFFICE ONLINE ORIGIN OUTPUT PARENT PERMIT PERSON PLANET
+PLAYER POLICE POLICY PORTAL PRAYER PROFIT PROPER PUBLIC PURSUE RANDOM REASON RECENT RECORD
+REFORM REGARD REMAIN REMOVE REPAIR REPEAT REPORT RESULT RETURN REVIEW REWARD ROBUST SAFETY
+SAMPLE SCHOOL SEARCH SECURE SERVER SETTLE SIGNAL SIMPLE SINGLE SLIGHT SMOOTH SORROW SOURCE
+SPEECH SPIRIT SPOKEN SPRING STATUS STREAM STREET STRICT STRONG SURELY SWITCH SYMBOL SYSTEM
+TALENT TARGET TISSUE TONGUE TOWARD TRAVEL TUNNEL UNABLE UNFAIR UNIQUE UNLIKE URGENT VENDOR
+VICTIM VISION VOLUME WINDOW WINTER WITHIN WONDER WORKER WOUNDS`.split(/\s+/).filter(Boolean);
+
+const WORDS7 = `ABANDON ABILITY ABSENCE ACCOUNT ACHIEVE ACQUIRE ACTRESS ADDRESS ADVANCE ADVISER
 AFRICAN AGAINST AIRLINE AIRPORT ALCOHOL ALREADY AMAZING ANALYST ANALYZE ANCIENT
 ANOTHER ANXIETY ANYBODY ANYMORE APPOINT APPROVE ARRANGE ARRIVAL ARTICLE ASSAULT
 ATHLETE ATTEMPT ATTRACT AVERAGE BALANCE BARRIER BATTERY BECAUSE BEDROOM BELIEVE
@@ -378,10 +479,109 @@ VERSION VETERAN VICTORY VILLAGE VIOLATE VIOLENT VISIBLE VISITOR WARNING WEALTHY
 WEATHER WEDDING WEEKEND WELCOME WELFARE WESTERN WHEREAS WHETHER WHISPER WILLING
 WITHOUT WITNESS WORKING WORRIED WRITING`.split(/\s+/).filter(Boolean);
 
-// ── Utilities ───────────────────────────────────────────────────────────────
+const WORDS8 = `ABSOLUTE ABSTRACT ACCIDENT ACCURATE ADDITION ADEQUATE ADMITTED ADVANCED AFFECTED ALTHOUGH
+ANALYSIS ANNOUNCE ARGUMENT ARRANGED ARRESTED ASSEMBLY ASSESSED ASSIGNED ASSISTED AUDIENCE
+BEHAVIOR BIRTHDAY BLEEDING BREAKING BREEDING BRINGING BUILDING BUSINESS CALENDAR CAMPAIGN
+CAPACITY CAPTURED CARRYING CATEGORY CAUTIOUS CENTERED CEREMONY CHAIRMAN CHANGING CHEMICAL
+CHILDREN CHOOSING CLAIMING CLEANING CLIMBING COMBINED COMMANDS COMPLETE CONFUSED CONTAINS
+CONTRAST CONTROLS CRIMINAL CULTURAL DARKNESS DATABASE DEADLINE DECISION DEMANDED DESCRIBE
+DESIGNED DETAILED DIRECTLY DISCOVER DOCUMENT DROPPING ECONOMIC ELECTION EMERGING EMPLOYEE
+ENORMOUS ENTERING ENTIRELY EQUALITY EVERYONE EVIDENCE EXAMINED EXAMPLES EXISTING EXPECTED
+EXTENDED FEATURED FEEDBACK FOOTBALL FOLLOWED FRACTION FUNCTION GENERATE GRAPHICS HAPPENED
+HARDWARE HOSPITAL IDENTIFY INCLUDED INCREASE INDICATE INDUSTRY INFECTED INFORMED INSPIRED
+INTENDED INTEREST INTERNET INVOLVED ISOLATED LANGUAGE LAUNCHED LEARNING MAJORITY MANAGING
+MATERIAL MEASURES MODIFIED MULTIPLE NATIONAL NEGATIVE NETWORKS NUMEROUS OBTAINED OFFICIAL
+OPERATED OPPOSITE ORIGINAL OVERCOME PLATFORM PLEASANT POLITICS POSITION POSSIBLE POWERFUL
+PREPARED PRESENCE PRESSURE PREVIOUS PRIORITY PRODUCED PROGRAMS PROVIDED PUBLICLY REACHING
+RECEIVED RECENTLY REGIONAL REJECTED RELEASED REMAINED REPLACED REQUIRED RESEARCH RESPONSE
+REVEALED SECURITY SELECTED SEPARATE SERVICES SOLDIERS SOLUTION SPENDING STRENGTH STUDENTS
+SUBJECTS SUPPLIED SUPPOSED TEACHING TOGETHER TRAINING TRANSFER ULTIMATE UNLIKELY VIOLENCE
+VISITORS WATCHING WHATEVER WHENEVER WHEREVER YOURSELF`.split(/\s+/).filter(Boolean);
+
+const DIFFICULTY_CONFIG = {
+  novice:   { label: 'NOVICE',   words: WORDS5, len: 5, tries: 4, num: 1 },
+  advanced: { label: 'ADVANCED', words: WORDS6, len: 6, tries: 4, num: 2 },
+  expert:   { label: 'EXPERT',   words: WORDS7, len: 7, tries: 4, num: 3 },
+  master:   { label: 'MASTER',   words: WORDS8, len: 8, tries: 3, num: 4 },
+};
+
+// ═══════════════════════════════════════════════════════════════════
+// AUDIO
+// ═══════════════════════════════════════════════════════════════════
+
+let audioCtx = null;
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playTone(freq, type, duration, gainStart, gainEnd, startDelay = 0) {
+  if (!audioCtx) return;
+  const osc  = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime + startDelay);
+  gain.gain.setValueAtTime(gainStart, audioCtx.currentTime + startDelay);
+  gain.gain.linearRampToValueAtTime(gainEnd, audioCtx.currentTime + startDelay + duration);
+  osc.start(audioCtx.currentTime + startDelay);
+  osc.stop(audioCtx.currentTime + startDelay + duration);
+}
+
+const SFX = {
+  hover() {
+    ensureAudio();
+    playTone(800, 'square', 0.03, 0.12, 0);
+  },
+  wrong() {
+    ensureAudio();
+    const osc  = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+    osc.frequency.linearRampToValueAtTime(60, audioCtx.currentTime + 0.3);
+    gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.3);
+    osc.start(audioCtx.currentTime);
+    osc.stop(audioCtx.currentTime + 0.3);
+  },
+  correct() {
+    ensureAudio();
+    [440, 554, 659, 880].forEach((f, i) => {
+      playTone(f, 'sine', 0.12, 0.2, 0, i * 0.1);
+    });
+  },
+  dud() {
+    ensureAudio();
+    playTone(440, 'sine', 0.12, 0.18, 0,    0);
+    playTone(330, 'sine', 0.12, 0.18, 0, 0.13);
+  },
+  lockout() {
+    ensureAudio();
+    const osc  = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+    osc.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.5);
+    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.5);
+    osc.start(audioCtx.currentTime);
+    osc.stop(audioCtx.currentTime + 0.5);
+  },
+};
+
+// ═══════════════════════════════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════════════════════════════
+
 const randInt  = n => Math.floor(Math.random() * n);
 const pick     = arr => arr[randInt(arr.length)];
-const GARBAGE  = '~!@#$%^&*()_+-{}[]|;:,.<>?/';
+const GARBAGE  = '~!@#$%^&*_+-|;:,.<>?/';
 const randChar = () => GARBAGE[randInt(GARBAGE.length)];
 
 function shuffle(arr) {
@@ -401,149 +601,602 @@ function numMatching(w1, w2) {
   return m;
 }
 
-function getOneExcept(blocklist) {
-  let w;
-  do { w = pick(WORDS); } while (blocklist.includes(w));
+function typeText(el, text, msPerChar = 20) {
+  return new Promise(resolve => {
+    let i = 0;
+    el.textContent = '';
+    const tick = () => {
+      if (i < text.length) {
+        el.textContent += text[i++];
+        setTimeout(tick, msPerChar);
+      } else {
+        resolve();
+      }
+    };
+    tick();
+  });
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function randomGarbageLine(len = 32) {
+  return Array.from({length: len}, randChar).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// WORD SELECTION
+// ═══════════════════════════════════════════════════════════════════
+
+function pickFromList(list) {
+  return list[randInt(list.length)];
+}
+
+function getOneExcept(list, blocklist) {
+  let w, attempts = 0;
+  do {
+    w = pickFromList(list);
+    attempts++;
+    if (attempts > 10000) break;
+  } while (blocklist.includes(w));
   return w;
 }
 
-// ── Word selection ──────────────────────────────────────────────────────────
-function buildWordList() {
-  const secret = pick(WORDS);
+function buildWordList(wordPool) {
+  const secret = pickFromList(wordPool);
   const words  = [secret];
 
   // 2 words with 0 positional matches
-  while (words.length < 3) {
-    const w = getOneExcept(words);
+  let attempts = 0;
+  while (words.length < 3 && attempts < 2000) {
+    attempts++;
+    const w = getOneExcept(wordPool, words);
     if (numMatching(secret, w) === 0) words.push(w);
   }
-  // 2 words with exactly 3 matches
-  for (let i = 0; i < 500 && words.length < 5; i++) {
-    const w = getOneExcept(words);
-    if (numMatching(secret, w) === 3) words.push(w);
+
+  // 2 words with exactly 3 matches (or close to word length / 2)
+  const targetMatch = Math.max(1, Math.floor(secret.length / 2) - 1);
+  attempts = 0;
+  while (words.length < 5 && attempts < 2000) {
+    attempts++;
+    const w = getOneExcept(wordPool, words);
+    if (numMatching(secret, w) === targetMatch) words.push(w);
   }
-  // Fill to 12 with ≥1 match
-  for (let i = 0; i < 500 && words.length < 12; i++) {
-    const w = getOneExcept(words);
+
+  // Fill to 12 with >= 1 match
+  attempts = 0;
+  while (words.length < 12 && attempts < 2000) {
+    attempts++;
+    const w = getOneExcept(wordPool, words);
     if (numMatching(secret, w) > 0) words.push(w);
   }
+
   // Any remainder
-  while (words.length < 12) words.push(getOneExcept(words));
+  while (words.length < 12) words.push(getOneExcept(wordPool, words));
 
   return { secret, words };
 }
 
-// ── Memory HTML generation ──────────────────────────────────────────────────
-function buildMemoryHTML(words) {
-  const displayWords = shuffle(words);
-  const slots        = new Set(sampleN([...Array(32).keys()], displayWords.length));
-  const baseAddr     = 16 * randInt(4000);
-  let   nextWord     = 0;
+// ═══════════════════════════════════════════════════════════════════
+// MEMORY GENERATION
+// ═══════════════════════════════════════════════════════════════════
 
-  const buildHalf = slot => {
-    const garbage = Array.from({length: 16}, randChar).join('');
-    if (slots.has(slot) && nextWord < displayWords.length) {
-      const word = displayWords[nextWord++];
-      const pos  = randInt(10);
-      return (
-        garbage.slice(0, pos) +
-        `<span class="word" data-word="${word}">${word}</span>` +
-        garbage.slice(pos + 7)
-      );
-    }
-    return garbage;
-  };
+// Dud bracket types: open, close, 1-4 garbage chars inside
+const DUD_PAIRS = [
+  ['(', ')'],
+  ['[', ']'],
+  ['{', '}'],
+  ['<', '>'],
+];
 
-  return Array.from({length: 16}, (_, i) => {
-    const la = baseAddr + i * 16;
-    const ra = baseAddr + 16 * 16 + i * 16;
-    const lh = `0x${la.toString(16).toUpperCase().padStart(4,'0')}`;
-    const rh = `0x${ra.toString(16).toUpperCase().padStart(4,'0')}`;
-    return (
-      `<span class="addr">${lh}</span>  ${buildHalf(i)}    ` +
-      `<span class="addr">${rh}</span>  ${buildHalf(i + 16)}`
-    );
-  }).join('\n');
+function makeDudContent() {
+  const [open, close] = pick(DUD_PAIRS);
+  const len = 1 + randInt(4);
+  const inner = Array.from({length: len}, randChar).join('');
+  return `${open}${inner}${close}`;
 }
 
-// ── Game state ──────────────────────────────────────────────────────────────
-let secret, triesLeft, over;
+let dudCounter = 0;
 
-function startGame() {
-  const built = buildWordList();
-  secret   = built.secret;
-  triesLeft = 4;
-  over     = false;
+// Build one 16-char segment, placing a word or duds/garbage
+// lineHasWord: boolean, if true don't place duds here
+function buildSegment(word, wordLen) {
+  // If we have a word for this slot
+  if (word !== null) {
+    const garbage = Array.from({length: 16}, randChar).join('');
+    const pos = randInt(16 - wordLen);
+    return (
+      garbage.slice(0, pos) +
+      `<span class="word" data-word="${word}">${word}</span>` +
+      garbage.slice(pos + wordLen)
+    );
+  }
 
-  document.getElementById('log').innerHTML = '';
-  updatePips();
-  document.getElementById('memory').innerHTML = buildMemoryHTML(built.words);
-  document.querySelectorAll('.word').forEach(el =>
-    el.addEventListener('click', () => onGuess(el.dataset.word))
-  );
+  // Pure garbage line — scatter some dud brackets
+  let seg = Array.from({length: 16}, randChar);
+  const segStr = seg.join('');
+
+  // Decide whether to place 1-2 duds in this segment
+  const numDuds = Math.random() < 0.35 ? (Math.random() < 0.4 ? 2 : 1) : 0;
+  if (numDuds === 0) return segStr;
+
+  // Build the segment with embedded duds as HTML
+  let html = '';
+  let pos = 0;
+  const dudPositions = [];
+
+  for (let d = 0; d < numDuds; d++) {
+    const dudText = makeDudContent();
+    const dudLen  = dudText.length;
+    // Find a non-overlapping position
+    let tryPos, tries = 0;
+    do {
+      tryPos = randInt(16 - dudLen - 1);
+      tries++;
+    } while (tries < 50 && dudPositions.some(([p, l]) => tryPos < p + l + 1 && tryPos + dudLen + 1 > p));
+
+    if (tries < 50) dudPositions.push([tryPos, dudLen, dudText]);
+  }
+
+  // Sort by position and build HTML
+  dudPositions.sort((a, b) => a[0] - b[0]);
+  let cur = 0;
+  for (const [p, l, txt] of dudPositions) {
+    html += escapeHTML(segStr.slice(cur, p));
+    const id = `dud-${++dudCounter}`;
+    html += `<span class="dud" id="${id}">${escapeHTML(txt)}</span>`;
+    cur = p + l;
+    // Note: segStr chars in [p, p+l) are replaced by dud, but the actual garbage
+    // chars come from segStr; the dud text replaces those positions visually.
+    // We need to advance cur by l chars in segStr (the dud occupies those columns).
+    // Already done above.
+  }
+  html += escapeHTML(segStr.slice(cur));
+  return html;
+}
+
+function escapeHTML(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function buildMemoryData(words, wordLen) {
+  const displayWords = shuffle(words);
+  const slots        = new Set(sampleN([...Array(32).keys()], displayWords.length));
+  const baseAddr     = 16 * randInt(4000) + 0x1000;
+
+  dudCounter = 0;
+
+  // Build left (0..15) and right (16..31) halves
+  let wordIdx = 0;
+  const segments = Array.from({length: 32}, (_, i) => {
+    if (slots.has(i) && wordIdx < displayWords.length) {
+      return { word: displayWords[wordIdx++], isWord: true };
+    }
+    return { word: null, isWord: false };
+  });
+
+  // Build 16 display lines
+  const lines = Array.from({length: 16}, (_, i) => {
+    const la = baseAddr + i * 16;
+    const ra = baseAddr + 16 * 16 + i * 16;
+    const lh = `0x${la.toString(16).toUpperCase().padStart(4, '0')}`;
+    const rh = `0x${ra.toString(16).toUpperCase().padStart(4, '0')}`;
+
+    const leftSeg  = buildSegment(segments[i].word,      wordLen);
+    const rightSeg = buildSegment(segments[i + 16].word, wordLen);
+
+    return (
+      `<span class="addr">${lh}</span>  ${leftSeg}    ` +
+      `<span class="addr">${rh}</span>  ${rightSeg}`
+    );
+  });
+
+  return lines;
+}
+
+// Mobile: single-column layout (left half first, then right half)
+function buildMemoryDataMobile(words, wordLen) {
+  const displayWords = shuffle(words);
+  const slots        = new Set(sampleN([...Array(32).keys()], displayWords.length));
+  const baseAddr     = 16 * randInt(4000) + 0x1000;
+
+  dudCounter = 0;
+
+  let wordIdx = 0;
+  const segments = Array.from({length: 32}, (_, i) => {
+    if (slots.has(i) && wordIdx < displayWords.length) {
+      return { word: displayWords[wordIdx++], isWord: true };
+    }
+    return { word: null, isWord: false };
+  });
+
+  // All 32 lines stacked vertically
+  const lines = Array.from({length: 32}, (_, i) => {
+    const addr = baseAddr + i * 16;
+    const hex  = `0x${addr.toString(16).toUpperCase().padStart(4, '0')}`;
+    const seg  = buildSegment(segments[i].word, wordLen);
+    return `<span class="addr">${hex}</span>  ${seg}`;
+  });
+
+  return lines;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ANIMATIONS
+// ═══════════════════════════════════════════════════════════════════
+
+async function animateBootHeader(headerEl, difficulty) {
+  const maxTries = DIFFICULTY_CONFIG[difficulty].tries;
+  const diffLabel = DIFFICULTY_CONFIG[difficulty].label;
+
+  const lines = [
+    'ROBCO INDUSTRIES (TM) TERMLINK PROTOCOL',
+    'COPYRIGHT 2075-2077 ROBCO INDUSTRIES',
+    '',
+    `DIFFICULTY: ${diffLabel}`,
+    '',
+    'ENTER PASSWORD NOW',
+  ];
+
+  headerEl.innerHTML = '';
+
+  for (const line of lines) {
+    const div = document.createElement('div');
+    if (lines.indexOf(line) === 0) div.classList.add('title');
+    headerEl.appendChild(div);
+    if (line === '') {
+      div.innerHTML = '&nbsp;';
+      await sleep(60);
+    } else {
+      await typeText(div, line, 18);
+      await sleep(30);
+    }
+  }
+
+  // Append tries row
+  const triesRow = document.createElement('div');
+  triesRow.className = 'tries-row';
+  triesRow.innerHTML = `<span id="triesLabel">${maxTries} ATTEMPT(S) LEFT:</span>`;
+  for (let i = 0; i < maxTries; i++) {
+    const pip = document.createElement('span');
+    pip.className = 'pip';
+    pip.id = `p${i}`;
+    pip.textContent = '■';
+    triesRow.appendChild(pip);
+  }
+  headerEl.appendChild(triesRow);
+}
+
+async function animateMemoryLines(memoryEl, lines) {
+  memoryEl.innerHTML = '';
+  const spans = lines.map(html => {
+    const span = document.createElement('span');
+    span.className = 'memory-line';
+    span.innerHTML = html;
+    memoryEl.appendChild(span);
+    return span;
+  });
+
+  for (const span of spans) {
+    await sleep(30);
+    span.classList.add('visible');
+  }
+}
+
+async function animateAccessGranted(memoryEl) {
+  // Scramble for 1.2 seconds
+  const end = Date.now() + 1200;
+  while (Date.now() < end) {
+    memoryEl.querySelectorAll('.memory-line').forEach(line => {
+      // Replace text nodes (garbage) with random chars, leave spans intact
+      line.childNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+          node.textContent = Array.from(node.textContent, c =>
+            c === ' ' ? ' ' : randChar()
+          ).join('');
+        }
+      });
+    });
+    await sleep(50);
+  }
+  memoryEl.innerHTML = '';
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// GAME STATE
+// ═══════════════════════════════════════════════════════════════════
+
+let currentDifficulty = null;
+let secret     = null;
+let triesLeft  = 4;
+let maxTries   = 4;
+let wordLen    = 7;
+let over       = false;
+
+function isMobile() {
+  return window.innerWidth < 640 &&
+    (navigator.maxTouchPoints > 0 || 'ontouchstart' in window);
 }
 
 function updatePips() {
-  document.getElementById('triesLabel').textContent = `${triesLeft} ATTEMPT(S) LEFT:`;
-  for (let i = 0; i < 4; i++)
-    document.getElementById(`p${i}`).classList.toggle('spent', i >= triesLeft);
+  const label = document.getElementById('triesLabel');
+  if (label) label.textContent = `${triesLeft} ATTEMPT(S) LEFT:`;
+  for (let i = 0; i < maxTries; i++) {
+    const pip = document.getElementById(`p${i}`);
+    if (pip) pip.classList.toggle('spent', i >= triesLeft);
+  }
 }
 
-function log(text, cls = '') {
+function logLine(text, cls = '') {
   const el = document.createElement('div');
   el.className = 'log-line' + (cls ? ' ' + cls : '');
   el.textContent = text;
   const logEl = document.getElementById('log');
-  logEl.appendChild(el);
-  logEl.scrollTop = logEl.scrollHeight;
+  if (logEl) {
+    logEl.appendChild(el);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
 }
 
-function onGuess(word) {
+function onDudClick(dudEl) {
   if (over) return;
+  ensureAudio();
 
-  // Strike out every instance of this word in the memory
+  // Find all wrong (unspent, non-secret) word spans
+  const allWords = [...document.querySelectorAll('.word:not(.spent)')];
+  const wrongWords = allWords.filter(el => el.dataset.word !== secret);
+
+  if (wrongWords.length > 0 && Math.random() < 0.7) {
+    // Remove a random wrong word
+    const target = pick(wrongWords);
+    const targetWord = target.dataset.word;
+    document.querySelectorAll(`.word[data-word="${targetWord}"]`).forEach(el => {
+      el.classList.add('spent');
+    });
+    logLine('> DUD REMOVED');
+  } else {
+    // Replenish a try
+    if (triesLeft < maxTries) {
+      triesLeft++;
+      updatePips();
+      logLine('> TRY REPLENISHED');
+    } else {
+      logLine('> DUD REMOVED');
+      // Even if tries are full, mark it and remove a word if possible
+      if (wrongWords.length > 0) {
+        const target = pick(wrongWords);
+        const targetWord = target.dataset.word;
+        document.querySelectorAll(`.word[data-word="${targetWord}"]`).forEach(el => {
+          el.classList.add('spent');
+        });
+      }
+    }
+  }
+
+  dudEl.classList.add('spent');
+  SFX.dud();
+}
+
+async function onGuess(word) {
+  if (over) return;
+  ensureAudio();
+
   document.querySelectorAll(`.word[data-word="${word}"]`)
     .forEach(el => el.classList.add('spent'));
 
-  log(`> ${word}`);
+  logLine(`> ${word}`);
 
   if (word === secret) {
-    log('ACCESS GRANTED', 'granted');
+    SFX.correct();
     over = true;
-    showRestart();
+    const memoryEl = document.getElementById('memory');
+    await animateAccessGranted(memoryEl);
+    logLine('ACCESS GRANTED', 'granted');
+    showEndButtons();
     return;
   }
 
+  SFX.wrong();
   const m = numMatching(secret, word);
-  log(`ACCESS DENIED (${m}/7 CORRECT)`, 'denied');
+  logLine(`ACCESS DENIED (${m}/${wordLen} CORRECT)`, 'denied');
   triesLeft--;
   updatePips();
 
   if (triesLeft === 0) {
-    log('SYSTEM LOCKOUT INITIATED', 'lockout');
-    log(`PASSWORD WAS: ${secret}`, 'lockout');
+    SFX.lockout();
+    await sleep(400);
+    logLine('SYSTEM LOCKOUT INITIATED', 'lockout');
+    logLine(`PASSWORD WAS: ${secret}`, 'lockout');
     over = true;
-    showRestart();
+    showEndButtons();
   }
 }
 
-function showRestart() {
-  const btn = document.createElement('button');
-  btn.className = 'play-again';
-  btn.textContent = '[ INITIALIZE NEW SESSION ]';
-  btn.addEventListener('click', startGame);
-  document.getElementById('log').appendChild(btn);
+function showEndButtons() {
+  const logEl = document.getElementById('log');
+  if (!logEl) return;
+
+  const btn1 = document.createElement('button');
+  btn1.className = 'play-again';
+  btn1.textContent = '[ NEW SESSION ]';
+  btn1.addEventListener('click', () => startGame(currentDifficulty));
+
+  const btn2 = document.createElement('button');
+  btn2.className = 'play-again';
+  btn2.textContent = '[ CHANGE DIFFICULTY ]';
+  btn2.addEventListener('click', showDifficultyScreen);
+
+  const wrap = document.createElement('div');
+  wrap.appendChild(btn1);
+  wrap.appendChild(btn2);
+  logEl.appendChild(wrap);
 }
 
-// ── CRT toggle ──────────────────────────────────────────────────────────────
+function attachWordListeners() {
+  document.querySelectorAll('.word').forEach(el => {
+    el.addEventListener('mouseenter', () => { if (!over) SFX.hover(); });
+    el.addEventListener('click',      () => onGuess(el.dataset.word));
+  });
+  document.querySelectorAll('.dud').forEach(el => {
+    el.addEventListener('mouseenter', () => { if (!over) SFX.hover(); });
+    el.addEventListener('click',      () => onDudClick(el));
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// SCREENS
+// ═══════════════════════════════════════════════════════════════════
+
+async function showDifficultyScreen() {
+  const screen = document.getElementById('screen');
+  screen.innerHTML = '';
+
+  const container = document.createElement('div');
+  container.id = 'difficultyScreen';
+  screen.appendChild(container);
+
+  const lines = [
+    { text: 'ROBCO INDUSTRIES (TM) TERMLINK PROTOCOL', bold: true },
+    { text: 'COPYRIGHT 2075-2077 ROBCO INDUSTRIES',    bold: false },
+    { text: '',                                          bold: false },
+    { text: 'SELECT DIFFICULTY:',                       bold: false },
+    { text: '',                                          bold: false },
+  ];
+
+  for (const line of lines) {
+    const div = document.createElement('div');
+    if (line.bold) div.style.fontWeight = 'bold';
+    container.appendChild(div);
+    if (line.text === '') {
+      div.innerHTML = '&nbsp;';
+      await sleep(60);
+    } else {
+      await typeText(div, line.text, 16);
+      await sleep(30);
+    }
+  }
+
+  // Difficulty options
+  const opts = [
+    { key: 'novice',   label: '[ NOVICE   ]', desc: '5-LETTER WORDS  4 ATTEMPTS' },
+    { key: 'advanced', label: '[ ADVANCED ]', desc: '6-LETTER WORDS  4 ATTEMPTS' },
+    { key: 'expert',   label: '[ EXPERT   ]', desc: '7-LETTER WORDS  4 ATTEMPTS' },
+    { key: 'master',   label: '[ MASTER   ]', desc: '8-LETTER WORDS  3 ATTEMPTS' },
+  ];
+
+  for (const opt of opts) {
+    const div = document.createElement('div');
+    div.style.marginLeft = '2em';
+    container.appendChild(div);
+
+    const btn = document.createElement('span');
+    btn.className = 'diff-option';
+    btn.textContent = opt.label;
+    btn.addEventListener('click', () => { ensureAudio(); startGame(opt.key); });
+    btn.addEventListener('mouseenter', () => SFX.hover());
+
+    div.appendChild(btn);
+
+    const desc = document.createElement('span');
+    desc.textContent = '  ' + opt.desc;
+    div.appendChild(desc);
+
+    await sleep(50);
+  }
+
+  await sleep(80);
+  const hint = document.createElement('div');
+  container.appendChild(hint);
+  hint.innerHTML = '&nbsp;';
+  const hintLine = document.createElement('div');
+  container.appendChild(hintLine);
+  await typeText(hintLine, 'PRESS [1]-[4] OR CLICK TO SELECT', 14);
+}
+
+async function startGame(difficulty) {
+  currentDifficulty = difficulty;
+
+  const cfg      = DIFFICULTY_CONFIG[difficulty];
+  maxTries       = cfg.tries;
+  wordLen        = cfg.len;
+  triesLeft      = maxTries;
+  over           = false;
+
+  const { secret: s, words } = buildWordList(cfg.words);
+  secret = s;
+
+  // Build screen structure
+  const screen = document.getElementById('screen');
+  screen.innerHTML = `
+    <div class="header" id="header"></div>
+    <div class="memory" id="memory"></div>
+    <div class="log" id="log"></div>
+  `;
+
+  // Boot animation
+  const headerEl = document.getElementById('header');
+  await animateBootHeader(headerEl, difficulty);
+
+  // Cursor
+  const cursorSpan = document.createElement('span');
+  cursorSpan.className = 'cursor';
+  headerEl.querySelector('div:nth-child(6)').appendChild(cursorSpan);
+
+  // Memory lines
+  const memoryEl = document.getElementById('memory');
+  const lines = isMobile()
+    ? buildMemoryDataMobile(words, wordLen)
+    : buildMemoryData(words, wordLen);
+
+  await animateMemoryLines(memoryEl, lines);
+
+  attachWordListeners();
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// CRT TOGGLE
+// ═══════════════════════════════════════════════════════════════════
+
 document.getElementById('crtToggle').addEventListener('click', () => {
+  ensureAudio();
   const on = document.body.classList.toggle('crt');
   document.getElementById('crtToggle').textContent =
     `[ CRT MODE: ${on ? 'ON ' : 'OFF'} ]`;
 });
 
-// ── Boot ────────────────────────────────────────────────────────────────────
-startGame();
+// ═══════════════════════════════════════════════════════════════════
+// KEYBOARD
+// ═══════════════════════════════════════════════════════════════════
+
+document.addEventListener('keydown', e => {
+  const diffEl = document.getElementById('difficultyScreen');
+  if (!diffEl) return;
+  const map = { '1': 'novice', '2': 'advanced', '3': 'expert', '4': 'master' };
+  if (map[e.key]) {
+    ensureAudio();
+    startGame(map[e.key]);
+  }
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// BOOT — parse URL params and launch
+// ═══════════════════════════════════════════════════════════════════
+
+(function boot() {
+  const params = new URLSearchParams(window.location.search);
+  const d = (params.get('d') || '').toLowerCase();
+  const numMap = { '1': 'novice', '2': 'advanced', '3': 'expert', '4': 'master' };
+  const keyMap = { novice: true, advanced: true, expert: true, master: true };
+
+  let startDifficulty = null;
+  if (keyMap[d])    startDifficulty = d;
+  else if (numMap[d]) startDifficulty = numMap[d];
+
+  if (startDifficulty) {
+    startGame(startDifficulty);
+  } else {
+    showDifficultyScreen();
+  }
+})();
 </script>
 </body>
 </html>
